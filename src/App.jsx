@@ -23,6 +23,7 @@ import {
   Trash2,
   X,
 } from "lucide-react";
+import { getPlainEnglishSummary } from "./issueLanguage.js";
 const STORE = "contribuguide.analyses.v1";
 const readSaved = () => {
   try {
@@ -181,12 +182,7 @@ function Difficulty({ level }) {
   );
 }
 function AnalysisResult({ result, isSaved, onSave }) {
-  const summary = result.body
-      .replace(/[#*_`>\[\]()]/g, " ")
-      .replace(/\s+/g, " ")
-      .trim(),
-    simple =
-      summary.length > 260 ? `${summary.slice(0, 257).trim()}…` : summary;
+  const simple = getPlainEnglishSummary(result.title, result.body);
   return (
     <section className="result-card" aria-live="polite">
       <div className="result-top">
@@ -231,10 +227,13 @@ function AnalysisResult({ result, isSaved, onSave }) {
             </span>
             <h3>In plain English</h3>
           </div>
-          <p>
-            {simple ||
-              "This issue has no description yet. Review the linked issue for more context before starting."}
-          </p>
+          <p className="plain-summary">{simple}</p>
+          {result.body.trim() && (
+            <details className="original-details">
+              <summary>Read the original issue description</summary>
+              <p>{result.body}</p>
+            </details>
+          )}
         </div>
         <div className="result-section">
           <div className="section-heading">
@@ -587,6 +586,11 @@ function App() {
               </div>
               <label className="field-label" htmlFor="issue-description">
                 Issue description
+                <span>
+                  {url
+                    ? "OPTIONAL — FETCHED FROM URL"
+                    : "PASTE IF YOU DON'T HAVE A URL"}
+                </span>
               </label>
               <textarea
                 id="issue-description"
