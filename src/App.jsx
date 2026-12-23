@@ -110,7 +110,7 @@ function analyzeText(title, body, url, source) {
     createdAt: new Date().toISOString(),
   };
 }
-async function analyzeFIssue(input, description) {
+async function analyzeIssue(input, description) {
   if (input.trim()) {
     const p = parseIssueUrl(input);
     let response;
@@ -756,3 +756,4 @@ function App() {
   );
 }
 export default App;
+
