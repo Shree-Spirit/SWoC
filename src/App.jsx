@@ -24,6 +24,7 @@ import {
   X,
 } from "lucide-react";
 import { getPlainEnglishSummary } from "./issueLanguage.js";
+import IssueExplorer from "./IssueExplorer.jsx";
 const STORE = "contribuguide.analyses.v1";
 const readSaved = () => {
   try {
@@ -380,6 +381,7 @@ function App() {
         <div className="header-inner">
           <Logo />
           <nav className={mobile ? "nav-links nav-open" : "nav-links"}>
+            <a href="#explore-issues" onClick={() => setMobile(false)}>Explore issues</a>
             <a href="#how-it-works" onClick={() => setMobile(false)}>
               How it works
             </a>
@@ -638,6 +640,7 @@ function App() {
             </div>
           )}
         </section>
+        <IssueExplorer />
         <section id="how-it-works" className="how-section">
           <div className="how-heading">
             <div>
