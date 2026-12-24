@@ -1,21 +1,31 @@
-﻿# ContribuGuide
+# ContribuGuide
 
-A responsive React + Vite application that helps contributors understand public GitHub issues and make a practical contribution plan. Analysis is transparent and rule based; no paid service or AI API is used. Saved plans are stored in browser localStorage.
+A React + Vite application for discovering public GitHub issues and making a practical contribution plan. GitHub issue data is fetched from the public REST API. Analysis is transparent and rule based; saved items and explored issue history stay in browser `localStorage`.
 
 ## Run locally
 
 1. Install Node.js 18 or newer.
-2. From this directory, install dependencies: `npm install`
-3. Start the development server: `npm run dev`
-4. Open the local URL printed by Vite (usually http://localhost:5173).
+2. From this directory, run `npm install`.
+3. Start the development server with `npm run dev`.
+4. Open the local URL printed by Vite (usually `http://localhost:5173`).
 
 For a production build, run `npm run build`; preview it with `npm run preview`.
 
-## Features
-- Fetches public GitHub issue details from GitHub's unauthenticated REST API.
-- Accepts manually pasted issue descriptions.
-- Produces a plain-language summary, keyword-based skills and difficulty estimate, contribution steps, and an interactive PR checklist.
-- Saves, reopens, and deletes plans in localStorage.
-- Handles invalid URLs, pull requests, missing/private issues, network failures, and API rate limits.
+## Pages
+
+- `/` — public landing page
+- `/dashboard` — actual issue exploration and saved item counts, quick actions, and recent issues
+- `/explore` — GitHub issue search, label and repository filters, sorting, paging, and saving
+- `/analyzer` — analyze a GitHub issue URL or pasted description
+- `/saved` — saved issues and contribution plans
+- `/about` — project purpose and technology
+- `/settings` — clear locally saved data
+
+React Router handles client-side navigation. Vite serves the app entry point for nested routes during development, so refreshing a page such as `/explore` works locally.
+
+## Storage
+
+- `contribuguide.analyses.v1` stores saved issues and contribution plans.
+- `contribuguide.explored-issues.v1` stores unique public issues returned by the explorer for dashboard history and counts.
 
 GitHub's unauthenticated API limits apply. Private issues cannot be fetched.
