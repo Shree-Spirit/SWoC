@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ExternalLink, Github, LoaderCircle, Search, SlidersHorizontal, X } from "lucide-react";
+import { EXPLORED_STORE } from "./utils/storage.js";
 
 const SUGGESTED_LABELS = ["bug", "documentation", "wordpress", "enhancement", "good first issue", "help wanted", "feature request", "question", "performance", "accessibility"];
 const PAGE_SIZE = 30;
@@ -35,7 +36,7 @@ async function fetchIssues({ keyword, repository, labels, page, sort, signal }) 
   return response.json();
 }
 
-function IssueCard({ issue }) {
+function IssueCard({ issue, onSave, isSaved }) {
   const repo = issue.repository_url.split("/repos/")[1] || issue.repository_url;
   const excerpt = (issue.body || "No description was provided.").replace(/```[\s\S]*?```/g, " ").replace(/[#>*_`\[\]()!]/g, " ").replace(/\s+/g, " ").trim();
   return <article className="explorer-issue-card">
@@ -45,11 +46,11 @@ function IssueCard({ issue }) {
     <p className="explorer-excerpt">{excerpt.slice(0, 210)}{excerpt.length > 210 ? "…" : ""}</p>
     <div className="explorer-labels">{issue.labels.map((label) => <span className="explorer-label" key={label.id ?? label.name} style={{ "--label-color": `#${label.color || "6963db"}` }}>{label.name}</span>)}</div>
     <div className="explorer-issue-meta"><span>by {issue.user?.login || "unknown"}</span><span>Created {new Date(issue.created_at).toLocaleDateString()}</span><span>Updated {new Date(issue.updated_at).toLocaleDateString()}</span></div>
-    <a className="explorer-view-link" href={issue.html_url} target="_blank" rel="noreferrer">View on GitHub <ExternalLink size={14} /></a>
+    <div className="explorer-card-actions"><a className="explorer-view-link" href={issue.html_url} target="_blank" rel="noreferrer">View on GitHub <ExternalLink size={14} /></a><button className="explorer-save" onClick={() => onSave(issue)} disabled={isSaved}>{isSaved ? "Saved" : "Save issue"}</button></div>
   </article>;
 }
 
-export default function IssueExplorer() {
+export default function IssueExplorer({ onSaveIssue = () => {}, savedIssueIds = [] }) {
   const [keyword, setKeyword] = useState("");
   const [repository, setRepository] = useState("");
   const [selectedLabels, setSelectedLabels] = useState([]);
@@ -79,6 +80,12 @@ export default function IssueExplorer() {
         if (id !== requestId.current) return;
         setIssues((current) => page ? [...current, ...data.items] : data.items);
         setLabelOptions((current) => [...new Map([...current, ...data.items.flatMap((issue) => issue.labels.map((label) => label.name))].map((name) => [name.toLowerCase(), name])).values()]);
+        try {
+          const prior = JSON.parse(localStorage.getItem(EXPLORED_STORE) || "[]");
+          const known = new Map(prior.map((issue) => [issue.id, issue]));
+          data.items.forEach((issue) => known.set(issue.id, { id: issue.id, title: issue.title, url: issue.html_url, repository: issue.repository_url.split("/repos/")[1] || "", labels: issue.labels.map((label) => label.name), updatedAt: issue.updated_at }));
+          localStorage.setItem(EXPLORED_STORE, JSON.stringify([...known.values()].slice(-1000)));
+        } catch { /* dashboard can still use current session results */ }
         setTotal(data.total_count);
       })
       .catch((e) => { if (e.name !== "AbortError" && id === requestId.current) { setError(e.message); if (!page) { setIssues([]); setTotal(0); } } })
@@ -110,7 +117,7 @@ export default function IssueExplorer() {
       {error && <div className="error-message explorer-error" role="alert">{error}<button onClick={() => setRetry((value) => value + 1)}>Retry</button></div>}
       {loading && <div className="explorer-loading" role="status"><LoaderCircle className="spin" size={20} /> Fetching public issues from GitHub…</div>}
       {!loading && !error && sortedIssues.length === 0 && <div className="explorer-empty"><span className="empty-icon"><Search size={18} /></span><div><h3>No issues match these filters</h3><p>Try another keyword or clear some filters to broaden your search.</p></div><button onClick={clearFilters}>Clear filters</button></div>}
-      <div className="explorer-grid">{sortedIssues.map((issue) => <IssueCard key={issue.id} issue={issue} />)}</div>
+      <div className="explorer-grid">{sortedIssues.map((issue) => <IssueCard key={issue.id} issue={issue} onSave={onSaveIssue} isSaved={savedIssueIds.includes(`gh-${issue.id}`)} />)}</div>
       {!loading && issues.length < total && sortedIssues.length > 0 && <button className="explorer-more" onClick={() => setPage((value) => value + 1)} disabled={loading}>Load more issues</button>}
       <p className="explorer-limit-note">GitHub Search API returns up to 1,000 matches per query. Results are fetched 30 at a time.</p>
     </div>
