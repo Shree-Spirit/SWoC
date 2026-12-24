@@ -3,6 +3,7 @@ import { ExternalLink, Github, LoaderCircle, Search, SlidersHorizontal, X } from
 import { EXPLORED_STORE } from "./utils/storage.js";
 
 const SUGGESTED_LABELS = ["bug", "documentation", "wordpress", "enhancement", "good first issue", "help wanted", "feature request", "question", "performance", "accessibility"];
+const FEATURED_LABELS = ["bug", "documentation", "wordpress", "good first issue", "help wanted", "enhancement"];
 const PAGE_SIZE = 30;
 
 function quoteQualifier(value) {
@@ -50,7 +51,7 @@ function IssueCard({ issue, onSave, isSaved }) {
   </article>;
 }
 
-export default function IssueExplorer({ onSaveIssue = () => {}, savedIssueIds = [] }) {
+export default function IssueExplorer({ onSaveIssue = () => {}, savedIssueIds = [], compact = false }) {
   const [keyword, setKeyword] = useState("");
   const [repository, setRepository] = useState("");
   const [selectedLabels, setSelectedLabels] = useState([]);
@@ -96,14 +97,15 @@ export default function IssueExplorer({ onSaveIssue = () => {}, savedIssueIds = 
   const allLabels = useMemo(() => {
     const names = [...new Set([...labelOptions, ...issues.flatMap((issue) => issue.labels.map((label) => label.name))])];
     const suggested = SUGGESTED_LABELS.map((label) => names.find((name) => name.toLowerCase() === label)).filter(Boolean);
+    if (compact) return FEATURED_LABELS.map((label) => names.find((name) => name.toLowerCase() === label)).filter(Boolean);
     return [...suggested, ...names.filter((name) => !SUGGESTED_LABELS.includes(name.toLowerCase())).sort((a, b) => a.localeCompare(b))];
-  }, [issues, labelOptions]);
+  }, [issues, labelOptions, compact]);
 
   const sortedIssues = useMemo(() => [...issues].sort((a, b) => sort === "created" ? new Date(b.created_at) - new Date(a.created_at) : sort === "alpha" ? a.title.localeCompare(b.title) : new Date(b.updated_at) - new Date(a.updated_at)), [issues, sort]);
   const toggleLabel = (label) => { setPage(0); setSelectedLabels((current) => current.includes(label) ? current.filter((item) => item !== label) : [...current, label]); };
   const clearFilters = () => { setKeyword(""); setRepository(""); setSelectedLabels([]); setPage(0); };
 
-  return <section id="explore-issues" className="explorer-section">
+  return <section id={compact ? "home-issue-explorer" : "explore-issues"} className={`explorer-section ${compact ? "explorer-compact" : ""}`}>
     <div className="explorer-heading"><div><div className="eyebrow"><span className="eyebrow-line" /> GITHUB ISSUE EXPLORER</div><h2>Find an issue worth <span>solving.</span></h2><p>Search real open issues from public GitHub repositories and filter by their actual labels.</p></div></div>
     <div className="explorer-panel">
       <div className="explorer-search-row">
@@ -115,7 +117,8 @@ export default function IssueExplorer({ onSaveIssue = () => {}, savedIssueIds = 
       {selectedLabels.length > 0 && <div className="active-filters"><span>Active:</span>{selectedLabels.map((label) => <button key={label} onClick={() => toggleLabel(label)}>{label}<X size={12} /></button>)}</div>}
       <div className="explorer-results-head"><strong>{loading && !issues.length ? "Searching GitHub…" : `${total.toLocaleString()} matching issue${total === 1 ? "" : "s"}`}</strong><label>Sort by <select value={sort} onChange={(e) => { setSort(e.target.value); setPage(0); }}><option value="updated">Recently updated</option><option value="created">Recently created</option><option value="alpha">Alphabetical</option></select></label></div>
       {error && <div className="error-message explorer-error" role="alert">{error}<button onClick={() => setRetry((value) => value + 1)}>Retry</button></div>}
-      {loading && <div className="explorer-loading" role="status"><LoaderCircle className="spin" size={20} /> Fetching public issues from GitHub…</div>}
+      {loading && <div className="explorer-loading" role="status"><LoaderCircle className="spin" size={18} /> Fetching public issues from GitHub…</div>}
+      {loading && issues.length === 0 && <div className="explorer-skeletons" aria-hidden="true">{[0, 1, 2].map((item) => <div className="explorer-skeleton" key={item}><i /><b /><span /><span /><div><em /><em /></div></div>)}</div>}
       {!loading && !error && sortedIssues.length === 0 && <div className="explorer-empty"><span className="empty-icon"><Search size={18} /></span><div><h3>No issues match these filters</h3><p>Try another keyword or clear some filters to broaden your search.</p></div><button onClick={clearFilters}>Clear filters</button></div>}
       <div className="explorer-grid">{sortedIssues.map((issue) => <IssueCard key={issue.id} issue={issue} onSave={onSaveIssue} isSaved={savedIssueIds.includes(`gh-${issue.id}`)} />)}</div>
       {!loading && issues.length < total && sortedIssues.length > 0 && <button className="explorer-more" onClick={() => setPage((value) => value + 1)} disabled={loading}>Load more issues</button>}

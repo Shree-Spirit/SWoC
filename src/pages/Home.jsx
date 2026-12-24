@@ -1,6 +1,74 @@
-import { ArrowRight, BookOpen, Compass, Lightbulb, ListChecks, Search, ShieldCheck, Sparkles, Target } from "lucide-react";
+import { ArrowDownRight, ArrowRight, BookOpen, Braces, Check, Compass, FileCode2, Github, GitPullRequest, Lightbulb, Search, ShieldCheck, Sparkles, Target } from "lucide-react";
 import { Link } from "react-router-dom";
+import IssueExplorer from "../IssueExplorer.jsx";
+import Reveal from "../components/Reveal.jsx";
+
+const steps = [
+  ["01", "DISCOVER", "Find a real issue with a clear reason to exist."],
+  ["02", "UNDERSTAND", "Translate the request into code and context."],
+  ["03", "PLAN", "Turn the first step into a practical roadmap."],
+  ["04", "CONTRIBUTE", "Make a focused change and open your PR."],
+];
 
 export default function Home() {
-  return <div className="public-home"><header className="public-header"><Link className="brand" to="/"><span className="brand-icon"><Target size={19} /></span><span>contribu<span className="brand-accent">guide</span></span></Link><nav><a href="#features">Features</a><a href="#how">How it works</a><Link className="public-login" to="/dashboard">Open workspace <ArrowRight size={15} /></Link></nav></header><main><section className="hero public-hero"><div className="hero-copy"><div className="hero-pill"><span className="status-dot" /> A better first step into open source</div><h1>Make your next<br /><span>contribution count.</span></h1><p className="hero-lead">Find real open source issues, understand what they need, and turn your first idea into a clear contribution plan.</p><div className="hero-actions"><Link className="primary-btn" to="/dashboard">Get started <ArrowRight size={17} /></Link><Link className="text-link" to="/explore">Browse open issues <Compass size={15} /></Link></div><div className="hero-proof"><ShieldCheck size={16} /><span>Free to use</span><i /><span>No account required</span><i /><span>Your plans stay on your device</span></div></div><div className="home-visual"><div className="home-visual-icon"><Sparkles size={26} /></div><div className="home-visual-card"><span className="home-kicker">YOUR NEXT CONTRIBUTION</span><h3>Start with a real issue.</h3><p>Get context, skills to explore, and a practical path forward.</p><div><span><Search size={14} /> Find an issue</span><span><Lightbulb size={14} /> Understand it</span><span><ListChecks size={14} /> Make a plan</span></div></div></div></section><section id="features" className="public-features"><div className="public-section-heading"><span>BUILT FOR CONTRIBUTORS</span><h2>Everything you need to get unstuck.</h2></div><div className="public-feature-grid"><article><span className="section-icon lavender"><Compass size={18} /></span><h3>Explore real issues</h3><p>Search public GitHub issues by keyword, repository, or actual labels.</p><Link to="/explore">Explore issues <ArrowRight size={14} /></Link></article><article><span className="section-icon mint"><Lightbulb size={18} /></span><h3>Understand the work</h3><p>Get a plain-language explanation, a difficulty estimate, and suggested skills.</p><Link to="/analyzer">Analyze an issue <ArrowRight size={14} /></Link></article><article><span className="section-icon peach"><BookOpen size={18} /></span><h3>Keep your plans</h3><p>Save contribution plans in your browser and return when you’re ready.</p><Link to="/saved">View saved issues <ArrowRight size={14} /></Link></article></div></section><section id="how" className="public-how"><div className="public-section-heading"><span>A SIMPLE START</span><h2>From “where do I begin?” to “I’ve got this.”</h2></div><div className="public-steps"><article><b>01</b><h3>Find an issue</h3><p>Browse real open issues from public GitHub repositories.</p></article><article><b>02</b><h3>Get a clearer picture</h3><p>Understand the request and the areas of the project it touches.</p></article><article><b>03</b><h3>Take your next step</h3><p>Follow a focused plan and keep it in your workspace.</p></article></div></section><section className="home-cta"><div><h2>Ready to find your first contribution?</h2><p>Start exploring and choose an issue that interests you.</p></div><Link to="/explore" className="primary-btn">Explore issues <ArrowRight size={16} /></Link></section></main><footer className="public-footer"><Link className="brand" to="/"><span className="brand-icon"><Target size={16} /></span><span>contribu<span className="brand-accent">guide</span></span></Link><span>Built for the people who make open source better.</span><div><Link to="/about">About</Link><Link to="/settings">Settings</Link><Link to="/dashboard">Workspace</Link></div></footer></div>;
+  return <div className="public-home">
+    <header className="public-header">
+      <Link className="brand" to="/" aria-label="ContribuGuide home"><span className="brand-glyph"><Braces size={18} /></span><span>contribu<span className="brand-accent">guide</span></span></Link>
+      <div className="public-header-center"><span className="nav-kicker">THE OPEN SOURCE FIELD GUIDE</span></div>
+      <nav><a href="#discover">Explore</a><a href="#journey">The journey</a><Link to="/about">About</Link><Link className="public-nav-cta" to="/dashboard">Open workspace <ArrowRight size={14} /></Link></nav>
+    </header>
+
+    <main>
+      <section className="home-hero">
+        <div className="home-hero-copy">
+          <div className="hero-index"><span className="hero-index-dot" /> A TOOLKIT FOR OPEN SOURCE CONTRIBUTORS <span className="hero-index-rule" /></div>
+          <h1>Your next open-source contribution <em>starts here.</em></h1>
+          <p>Discover real GitHub issues, understand unfamiliar codebases, and turn your curiosity into meaningful contributions.</p>
+          <div className="home-hero-actions"><Link className="action-primary" to="/explore">Explore open issues <ArrowRight size={16} /></Link><Link className="action-secondary" to="/analyzer"><span className="secondary-icon"><Sparkles size={15} /></span> Analyze an issue</Link></div>
+          <div className="hero-footnote"><ShieldCheck size={14} /><span>No account. No guesswork. Your saved work stays on this device.</span></div>
+        </div>
+        <div className="discovery-art" aria-label="A visual map of the contribution journey">
+          <div className="art-topline"><span>CONTRIBUTION ROUTE</span><span>MAP / 001</span></div>
+          <div className="art-grid">
+            <div className="art-track"><span className="track-label">FROM ISSUE</span><div className="track-line"><i /><i /><i /><i /></div><span className="track-label">TO PULL REQUEST</span></div>
+            <div className="art-node issue-node"><span className="node-number">01 / DISCOVER</span><div className="node-title-row"><span className="node-glyph"><Github size={16} /></span><span className="node-live">OPEN SOURCE</span></div><strong>Find a place to start.</strong><div className="node-chip-row"><span className="demo-chip bug-chip">bug</span><span className="demo-chip docs-chip">documentation</span><span className="demo-chip first-chip">good first issue</span></div></div>
+            <div className="art-node understand-node"><span className="node-number">02 / UNDERSTAND</span><div className="understand-visual"><span>?</span><div><i /><i /><i /></div><ArrowRight size={17} /></div><strong>Make the unfamiliar legible.</strong></div>
+            <div className="art-node plan-node"><span className="node-number">03 / PLAN</span><div className="plan-checks"><span><Check size={12} /> Find the right files</span><span><Check size={12} /> Choose a small first change</span></div><strong>Turn context into next steps.</strong></div>
+            <div className="art-node done-node"><span className="node-number">04 / CONTRIBUTE</span><span className="done-icon"><GitPullRequest size={17} /></span><strong>Ship something useful.</strong></div>
+          </div>
+          <div className="art-bottomline"><span>AN OPEN ROUTE, BUILT ONE STEP AT A TIME</span><ArrowDownRight size={17} /></div>
+        </div>
+        <a className="hero-scroll-cue" href="#discover"><span>SCROLL TO EXPLORE</span><ArrowDownRight size={14} /></a>
+      </section>
+
+      <section id="discover" className="home-discovery">
+        <Reveal><div className="section-overline"><span>01 — ISSUE DISCOVERY</span><span>REAL ISSUES / PUBLIC REPOSITORIES</span></div><div className="section-title-row"><h2>Find something<br /><em>worth fixing.</em></h2><p>Browse the open source issue queue by the work you want to do. Every result below comes from GitHub, with labels pulled from the issue itself.</p></div></Reveal>
+        <Reveal className="discovery-live-wrap"><IssueExplorer compact /></Reveal>
+      </section>
+
+      <section id="journey" className="journey-section">
+        <Reveal><div className="section-overline"><span>02 — THE CONTRIBUTION JOURNEY</span><span>FOUR MOVES / ONE MEANINGFUL CHANGE</span></div><div className="journey-intro"><h2>A better way<br />to <em>begin.</em></h2><p>Good contributions rarely start with knowing everything. They start with a question, a little context, and a manageable next step.</p></div></Reveal>
+        <div className="journey-track" aria-label="Four steps: discover, understand, plan, contribute">{steps.map(([number, title, description], index) => <Reveal key={number} className={`journey-step journey-step-${index + 1}`}><span className="journey-number">{number}</span><span className="journey-pin" /><div><span className="journey-label">{title}</span><h3>{["Find the opening.", "Read between the lines.", "Make the next move clear.", "Leave the project better."][index]}</h3><p>{description}</p></div></Reveal>)}</div>
+        <div className="journey-endcap"><span>YOU DON’T NEED TO KNOW EVERYTHING TO START.</span><Link to="/analyzer">Make a plan <ArrowRight size={14} /></Link></div>
+      </section>
+
+      <section className="code-understanding">
+        <Reveal><div className="section-overline"><span>03 — UNDERSTAND THE CODE</span><span>AN EXAMPLE WALKTHROUGH / NOT LIVE REPOSITORY DATA</span></div><div className="code-section-heading"><h2>Less staring at the issue.<br /><em>More knowing where to look.</em></h2><p>ContribuGuide turns issue language into a plain explanation and a first investigation plan. Here’s an illustrative example of that shift.</p></div></Reveal>
+        <Reveal className="code-workbench-wrap"><div className="code-workbench">
+          <div className="workbench-rail"><span className="rail-logo"><Braces size={16} /></span><span className="rail-active"><Search size={15} /></span><span><FileCode2 size={15} /></span><span><BookOpen size={15} /></span><span className="rail-bottom"><Target size={15} /></span></div>
+          <div className="workbench-issue"><div className="workbench-pane-head"><span>EXAMPLE ISSUE</span><span className="example-tag">ILLUSTRATIVE ONLY</span></div><div className="issue-example-label"><span className="tiny-state" /> bug <span>·</span> frontend</div><h3>Search input loses its value when returning to the results page</h3><p>When someone opens a result and goes back, the search field is empty. The issue asks for the previous query to remain available.</p><div className="example-language"><span className="language-dot" /> TypeScript <span className="language-dot language-dot-2" /> React <span className="language-dot language-dot-3" /> Browser state</div></div>
+          <div className="workbench-explanation"><div className="workbench-pane-head"><span>PLAIN ENGLISH</span><span className="explain-mark"><Lightbulb size={13} /></span></div><p className="explanation-quote">“Keep the search state alive when the user moves between a result and the list.”</p><div className="workbench-divider" /><span className="workbench-subhead">A FIRST INVESTIGATION PLAN</span><ol><li><span>01</span>Find where the query is stored.</li><li><span>02</span>Trace navigation between list and detail.</li><li><span>03</span>Check existing back-navigation behavior.</li></ol><div className="file-hint"><FileCode2 size={14} /><span><b>Suggested files</b><small>Not scanned. Start with the search and routing components in the target repository.</small></span></div></div>
+          <div className="workbench-status"><span><span className="status-led" /> EXAMPLE MODE</span><span>NO REPOSITORY FILES WERE FETCHED</span></div>
+        </div></Reveal>
+      </section>
+
+      <section className="open-to-everyone">
+        <div className="statement-index"><span>04 — WHY WE’RE HERE</span><span>OPEN SOURCE / OPEN DOOR</span></div>
+        <Reveal><div className="statement-layout"><h2>Open source should feel <em>open to everyone.</em></h2><div className="statement-copy"><p className="statement-lede">The hardest part of contributing is often knowing where to begin.</p><p>ContribuGuide gives beginners a first foothold, helps experienced developers find projects that spark curiosity, and gives maintainers a clearer path from “someone should fix this” to meaningful participation.</p><Link to="/about">More about the project <ArrowRight size={14} /></Link></div></div></Reveal>
+        <div className="audience-line"><span><b>01</b> Beginners finding a first win</span><span><b>02</b> Developers exploring new code</span><span><b>03</b> Maintainers welcoming help</span></div>
+      </section>
+
+      <footer className="public-footer"><div className="footer-main"><Link className="brand footer-brand" to="/"><span className="brand-glyph"><Braces size={17} /></span><span>contribu<span className="brand-accent">guide</span></span></Link><p>Find your issue. Understand the code.<br />Make your contribution count.</p><a className="footer-repo" href="https://github.com/Shree-Spirit/SWoC" target="_blank" rel="noreferrer"><Github size={15} /> View the project <ArrowRight size={13} /></a></div><div className="footer-nav"><div><span>EXPLORE</span><Link to="/explore">Open issues</Link><Link to="/analyzer">Issue analyzer</Link><Link to="/saved">Saved issues</Link></div><div><span>CONTRIBUTUGUIDE</span><Link to="/about">About</Link><Link to="/dashboard">Workspace</Link><Link to="/settings">Settings</Link></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} ContribuGuide</span><span>Built for the people who build in the open.</span><span>NO ACCOUNT REQUIRED <span className="footer-spark">✳</span></span></div></footer>
+    </main>
+  </div>;
 }
