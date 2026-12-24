@@ -32,15 +32,15 @@ export default function Home() {
           </div>
           <div className="art-bottomline"><span>AN OPEN ROUTE, BUILT ONE STEP AT A TIME</span><ArrowDownRight size={17} /></div>
         </div>
-        <a className="hero-scroll-cue" href="#journey"><span>SCROLL TO YOUR JOURNEY</span><ArrowDownRight size={14} /></a>
+        <a className="hero-scroll-cue" href="#discover"><span>SCROLL TO EXPLORE</span><ArrowDownRight size={14} /></a>
       </section>
-
-      <ContributionJourney />
 
       <section id="discover" className="home-discovery">
         <Reveal><div className="section-overline"><span>01 — ISSUE DISCOVERY</span><span>REAL ISSUES / PUBLIC REPOSITORIES</span></div><div className="section-title-row"><h2>Find something<br /><em>worth fixing.</em></h2><p>Browse the open source issue queue by the work you want to do. Every result below comes from GitHub, with labels pulled from the issue itself.</p></div></Reveal>
         <Reveal className="discovery-live-wrap"><IssueExplorer compact /><Link className="home-explore-link" to="/explore">Open the full issue explorer <ArrowRight size={14} /></Link></Reveal>
       </section>
+
+      <ContributionJourney />
 
       <section className="code-understanding">
         <Reveal><div className="section-overline"><span>03 — UNDERSTAND THE CODE</span><span>AN EXAMPLE WALKTHROUGH / NOT LIVE REPOSITORY DATA</span></div><div className="code-section-heading"><h2>Less staring at the issue.<br /><em>More knowing where to look.</em></h2><p>ContribuGuide turns issue language into a plain explanation and a first investigation plan. Here’s an illustrative example of that shift.</p></div></Reveal>

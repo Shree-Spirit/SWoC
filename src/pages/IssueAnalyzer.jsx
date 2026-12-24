@@ -5,8 +5,8 @@ import AnalysisResult from "../components/AnalysisResult.jsx";
 import { analyzeIssue } from "../services/issueAnalyzer.js";
 
 export default function IssueAnalyzer() {
-  const { saved, setSaved, activeResult, setActiveResult, journey } = useAppState();
-  const [url, setUrl] = useState(journey.selectedIssue?.html_url || "");
+  const { saved, setSaved, activeResult, setActiveResult } = useAppState();
+  const [url, setUrl] = useState("");
   const [description, setDescription] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
