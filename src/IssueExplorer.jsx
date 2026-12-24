@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ExternalLink, Github, LoaderCircle, Search, SlidersHorizontal, X } from "lucide-react";
+import { ArrowRight, ExternalLink, Github, LoaderCircle, Search, SlidersHorizontal, X } from "lucide-react";
 import { EXPLORED_STORE } from "./utils/storage.js";
 import { searchGitHubIssues } from "./services/githubApi.js";
+import { estimateIssueDifficulty } from "./services/issueAnalyzer.js";
 
 const SUGGESTED_LABELS = ["bug", "documentation", "wordpress", "enhancement", "good first issue", "help wanted", "feature request", "question", "performance", "accessibility"];
 const FEATURED_LABELS = ["bug", "documentation", "wordpress", "good first issue", "help wanted", "enhancement"];
@@ -14,11 +15,12 @@ function IssueCard({ issue, onSave, isSaved, onStartJourney, journeySelectMode }
     <h3>{issue.title}</h3>
     <div className="explorer-repo"><Github size={14} /> {repo}</div>
     <p className="explorer-excerpt">{excerpt.slice(0, 210)}{excerpt.length > 210 ? "…" : ""}</p>
+    {journeySelectMode && <span className="journey-difficulty-estimate">Difficulty estimate · {estimateIssueDifficulty(issue.title, issue.body || "")}</span>}
     {journeySelectMode && <details className="journey-issue-details"><summary>Read full description</summary><p>{issue.body || "No description was provided for this issue."}</p></details>}
     <div className="explorer-labels">{issue.labels.map((label) => <span className="explorer-label" key={label.id ?? label.name} style={{ "--label-color": `#${label.color || "6963db"}` }}>{label.name}</span>)}</div>
     <div className="explorer-issue-meta"><span>by {issue.user?.login || "unknown"}</span>{issue.repository?.language && <span>{issue.repository.language}</span>}<span>Created {new Date(issue.created_at).toLocaleDateString()}</span><span>Updated {new Date(issue.updated_at).toLocaleDateString()}</span></div>
     <div className="explorer-card-actions"><a className="explorer-view-link" href={issue.html_url} target="_blank" rel="noreferrer">View on GitHub <ExternalLink size={14} /></a><button className="explorer-save" onClick={() => onSave(issue)} disabled={isSaved}>{isSaved ? "Saved" : "Save issue"}</button></div>
-    {journeySelectMode && <button className="journey-select-issue" onClick={() => onStartJourney(issue)}>Understand this issue <ExternalLink size={13} /></button>}
+    {journeySelectMode && <button className="journey-select-issue" onClick={() => onStartJourney(issue)}>Understand This Issue <ArrowRight size={13} /></button>}
   </article>;
 }
 

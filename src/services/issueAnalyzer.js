@@ -1,5 +1,12 @@
 const makeId = () => globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`;
 
+export function estimateIssueDifficulty(title, body = "") {
+  const text = `${title} ${body}`;
+  const complexity = (text.match(/refactor|architecture|performance|security|migration|multiple|complex/gi) || []).length;
+  const small = (text.match(/typo|spelling|documentation|copy|label|color|colour/gi) || []).length;
+  return small && complexity === 0 ? "Beginner" : complexity >= 2 || text.length > 1800 ? "Advanced" : "Intermediate";
+}
+
 function parseIssueUrl(value) {
   let url;
   try { url = new URL(value.trim()); }
@@ -20,11 +27,9 @@ function analyzeText(title, body, url, source, labels = []) {
     ["Data & databases", /database|sql|query|schema|migration/i], ["Build tooling", /vite|webpack|build|bundler|config/i],
   ];
   const skills = rules.filter(([, pattern]) => pattern.test(text)).map(([skill]) => skill).slice(0, 5);
-  const complexity = (text.match(/refactor|architecture|performance|security|migration|multiple|complex/gi) || []).length;
-  const small = (text.match(/typo|spelling|documentation|copy|label|color|colour/gi) || []).length;
   return {
     id: makeId(), title: title || "Manual issue analysis", body: body.trim(), url: url || "", source,
-    labels, difficulty: small && complexity === 0 ? "Beginner" : complexity >= 2 || text.length > 1800 ? "Advanced" : "Intermediate",
+    labels, difficulty: estimateIssueDifficulty(title, body),
     skills: skills.length ? skills : ["Repository exploration", "Clear communication"],
     steps: [`Read the issue and any linked context in ${source}.`, "Find the relevant code, configuration, or documentation in the repository.", `Make a focused change that addresses: ${title || "the reported issue"}.`, "Run the project checks that cover the changed area and review the diff.", "Open a pull request that links this issue and explains the change."],
     createdAt: new Date().toISOString(),

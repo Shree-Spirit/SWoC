@@ -2,13 +2,7 @@ import { ArrowDownRight, ArrowRight, BookOpen, Braces, Check, Compass, FileCode2
 import { Link } from "react-router-dom";
 import IssueExplorer from "../IssueExplorer.jsx";
 import Reveal from "../components/Reveal.jsx";
-
-const steps = [
-  ["01", "DISCOVER", "Find a real issue with a clear reason to exist."],
-  ["02", "UNDERSTAND", "Translate the request into code and context."],
-  ["03", "PLAN", "Turn the first step into a practical roadmap."],
-  ["04", "CONTRIBUTE", "Make a focused change and open your PR."],
-];
+import ContributionJourney from "../components/ContributionJourney.jsx";
 
 export default function Home() {
   return <div className="public-home">
@@ -38,18 +32,14 @@ export default function Home() {
           </div>
           <div className="art-bottomline"><span>AN OPEN ROUTE, BUILT ONE STEP AT A TIME</span><ArrowDownRight size={17} /></div>
         </div>
-        <a className="hero-scroll-cue" href="#discover"><span>SCROLL TO EXPLORE</span><ArrowDownRight size={14} /></a>
+        <a className="hero-scroll-cue" href="#journey"><span>SCROLL TO YOUR JOURNEY</span><ArrowDownRight size={14} /></a>
       </section>
+
+      <ContributionJourney />
 
       <section id="discover" className="home-discovery">
         <Reveal><div className="section-overline"><span>01 — ISSUE DISCOVERY</span><span>REAL ISSUES / PUBLIC REPOSITORIES</span></div><div className="section-title-row"><h2>Find something<br /><em>worth fixing.</em></h2><p>Browse the open source issue queue by the work you want to do. Every result below comes from GitHub, with labels pulled from the issue itself.</p></div></Reveal>
         <Reveal className="discovery-live-wrap"><IssueExplorer compact /><Link className="home-explore-link" to="/explore">Open the full issue explorer <ArrowRight size={14} /></Link></Reveal>
-      </section>
-
-      <section id="journey" className="journey-section">
-        <Reveal><div className="section-overline"><span>02 — THE CONTRIBUTION JOURNEY</span><span>FOUR MOVES / ONE MEANINGFUL CHANGE</span></div><div className="journey-intro"><h2>A better way<br />to <em>begin.</em></h2><p>Good contributions rarely start with knowing everything. They start with a question, a little context, and a manageable next step.</p></div></Reveal>
-        <div className="journey-track" aria-label="Four steps: discover, understand, plan, contribute">{steps.map(([number, title, description], index) => <Reveal key={number} className={`journey-step journey-step-${index + 1}`}><span className="journey-number">{number}</span><span className="journey-pin" /><div><span className="journey-label">{title}</span><h3>{["Find the opening.", "Read between the lines.", "Make the next move clear.", "Leave the project better."][index]}</h3><p>{description}</p></div></Reveal>)}</div>
-        <div className="journey-endcap"><span>YOU DON’T NEED TO KNOW EVERYTHING TO START.</span><Link to="/analyzer">Make a plan <ArrowRight size={14} /></Link></div>
       </section>
 
       <section className="code-understanding">

@@ -19,7 +19,12 @@ export function readExploredCount() {
 }
 
 export function readJourney() {
-  try { return { ...emptyJourney(), ...JSON.parse(localStorage.getItem(JOURNEY_STORE) || "{}") }; }
+  try {
+    const journey = { ...emptyJourney(), ...JSON.parse(localStorage.getItem(JOURNEY_STORE) || "{}") };
+    const maximumStage = !journey.selectedIssue ? 1 : !journey.analysis ? 2 : !journey.plan?.length ? 2 : 4;
+    journey.stage = Math.max(1, Math.min(Number(journey.stage) || 1, maximumStage));
+    return journey;
+  }
   catch { return emptyJourney(); }
 }
 
