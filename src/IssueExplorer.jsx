@@ -46,7 +46,7 @@ function IssueCard({ issue, onSave, isSaved }) {
     <div className="explorer-repo"><Github size={14} /> {repo}</div>
     <p className="explorer-excerpt">{excerpt.slice(0, 210)}{excerpt.length > 210 ? "…" : ""}</p>
     <div className="explorer-labels">{issue.labels.map((label) => <span className="explorer-label" key={label.id ?? label.name} style={{ "--label-color": `#${label.color || "6963db"}` }}>{label.name}</span>)}</div>
-    <div className="explorer-issue-meta"><span>by {issue.user?.login || "unknown"}</span><span>Created {new Date(issue.created_at).toLocaleDateString()}</span><span>Updated {new Date(issue.updated_at).toLocaleDateString()}</span></div>
+    <div className="explorer-issue-meta"><span>by {issue.user?.login || "unknown"}</span>{issue.repository?.language && <span>{issue.repository.language}</span>}<span>Created {new Date(issue.created_at).toLocaleDateString()}</span><span>Updated {new Date(issue.updated_at).toLocaleDateString()}</span></div>
     <div className="explorer-card-actions"><a className="explorer-view-link" href={issue.html_url} target="_blank" rel="noreferrer">View on GitHub <ExternalLink size={14} /></a><button className="explorer-save" onClick={() => onSave(issue)} disabled={isSaved}>{isSaved ? "Saved" : "Save issue"}</button></div>
   </article>;
 }

@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { NavLink, Outlet } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { BookOpen, ChevronLeft, Compass, Github, Home, Info, LayoutDashboard, Menu, Settings, Sparkles, X } from "lucide-react";
 
 const items = [
@@ -13,7 +13,10 @@ function Sidebar({ collapsed, close }) {
 }
 
 export default function MainLayout() {
+  const location = useLocation();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  return <div className={`workspace ${collapsed ? "sidebar-collapsed" : ""}`}><div className={`mobile-overlay ${mobileOpen ? "visible" : ""}`} onClick={() => setMobileOpen(false)} /><div className={`sidebar-wrap ${mobileOpen ? "mobile-open" : ""}`}><Sidebar collapsed={collapsed && !mobileOpen} close={() => setMobileOpen(false)} /></div><div className="workspace-main"><header className="workspace-header"><div className="workspace-header-left"><button className="mobile-nav-toggle" aria-label="Toggle menu" onClick={() => setMobileOpen(!mobileOpen)}>{mobileOpen ? <X size={19} /> : <Menu size={19} />}</button><button className="collapse-toggle" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} onClick={() => setCollapsed(!collapsed)}><ChevronLeft size={17} /></button><span className="workspace-header-title">Contributor workspace</span></div><NavLink className="header-explore-link" to="/explore"><Compass size={15} /> Explore issues</NavLink></header><main className="workspace-content"><Outlet /></main></div></div>;
+  const titles = { "/dashboard": "YOUR CONTRIBUTOR WORKSPACE", "/explore": "ISSUE DISCOVERY", "/analyzer": "ISSUE ANALYZER", "/saved": "SAVED ISSUES & PLANS", "/about": "ABOUT CONTRIBUGUIDE", "/settings": "WORKSPACE SETTINGS" };
+  useEffect(() => { setMobileOpen(false); window.scrollTo({ top: 0, behavior: "smooth" }); }, [location.pathname]);
+  return <div className={`workspace ${collapsed ? "sidebar-collapsed" : ""}`}><div className={`mobile-overlay ${mobileOpen ? "visible" : ""}`} onClick={() => setMobileOpen(false)} /><div className={`sidebar-wrap ${mobileOpen ? "mobile-open" : ""}`}><Sidebar collapsed={collapsed && !mobileOpen} close={() => setMobileOpen(false)} /></div><div className="workspace-main"><header className="workspace-header"><div className="workspace-header-left"><button className="mobile-nav-toggle" aria-label="Toggle menu" onClick={() => setMobileOpen(!mobileOpen)}>{mobileOpen ? <X size={19} /> : <Menu size={19} />}</button><button className="collapse-toggle" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} onClick={() => setCollapsed(!collapsed)}><ChevronLeft size={17} /></button><span className="workspace-header-title">{titles[location.pathname] || "CONTRIBUTOR WORKSPACE"}</span></div><NavLink className="header-explore-link" to="/explore"><Compass size={15} /> Explore issues</NavLink></header><main key={location.pathname} className="workspace-content route-content"><Outlet /></main></div></div>;
 }

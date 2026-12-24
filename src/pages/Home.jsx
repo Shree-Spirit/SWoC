@@ -43,7 +43,7 @@ export default function Home() {
 
       <section id="discover" className="home-discovery">
         <Reveal><div className="section-overline"><span>01 — ISSUE DISCOVERY</span><span>REAL ISSUES / PUBLIC REPOSITORIES</span></div><div className="section-title-row"><h2>Find something<br /><em>worth fixing.</em></h2><p>Browse the open source issue queue by the work you want to do. Every result below comes from GitHub, with labels pulled from the issue itself.</p></div></Reveal>
-        <Reveal className="discovery-live-wrap"><IssueExplorer compact /></Reveal>
+        <Reveal className="discovery-live-wrap"><IssueExplorer compact /><Link className="home-explore-link" to="/explore">Open the full issue explorer <ArrowRight size={14} /></Link></Reveal>
       </section>
 
       <section id="journey" className="journey-section">
