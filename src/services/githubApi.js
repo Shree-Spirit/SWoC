@@ -28,6 +28,62 @@ async function githubJson(url, { signal, allowNotFound = false } = {}) {
   return response.json();
 }
 
+function repoApiPath(owner, repo, suffix = "") {
+  return `${API_ROOT}/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}${suffix}`;
+}
+
+export async function getGitHubIssue(owner, repo, issueNumber, { signal } = {}) {
+  if (!/^\d+$/u.test(String(issueNumber))) throw new Error("Issue number must be a positive integer.");
+  const issue = await githubJson(repoApiPath(owner, repo, `/issues/${encodeURIComponent(issueNumber)}`), { signal });
+  if (issue.pull_request) throw new Error("This URL points to a pull request, not an issue.");
+  return issue;
+}
+
+export async function getGitHubRepository(owner, repo, { signal } = {}) {
+  return githubJson(repoApiPath(owner, repo), { signal });
+}
+
+export async function getGitHubRepositoryLanguages(owner, repo, { signal } = {}) {
+  return githubJson(repoApiPath(owner, repo, "/languages"), { signal });
+}
+
+export async function getGitHubRepositoryContents(owner, repo, path = "", { ref, signal } = {}) {
+  const cleanPath = String(path || "").replace(/^\/+|\/+$/g, "");
+  if (cleanPath.split("/").some((part) => part === ".." || part === ".")) throw new Error("Invalid repository path.");
+  const encodedPath = cleanPath ? `/${cleanPath.split("/").map(encodeURIComponent).join("/")}` : "";
+  const params = new URLSearchParams();
+  if (ref) params.set("ref", ref);
+  const query = params.size ? `?${params}` : "";
+  const content = await githubJson(`${repoApiPath(owner, repo, `/contents${encodedPath}`)}${query}`, { signal });
+  if (Array.isArray(content)) return content;
+  if (content.type !== "file") throw new Error("This repository item is not a file or directory that can be opened here.");
+  if (content.size > 1_000_000 || content.truncated) throw new Error("This file is too large to preview through GitHub’s contents API. Open a smaller file or view the original on GitHub.");
+  if (content.encoding !== "base64" || typeof content.content !== "string") throw new Error("GitHub did not provide a previewable file body for this item.");
+  try {
+    const bytes = Uint8Array.from(atob(content.content.replace(/\s/g, "")), (character) => character.charCodeAt(0));
+    return { ...content, text: new TextDecoder().decode(bytes) };
+  } catch {
+    throw new Error("GitHub returned file content that could not be decoded as text.");
+  }
+}
+
+export async function getGitHubReadme(owner, repo, { ref, signal } = {}) {
+  const params = new URLSearchParams();
+  if (ref) params.set("ref", ref);
+  const query = params.size ? `?${params}` : "";
+  const content = await githubJson(`${repoApiPath(owner, repo, "/readme")}${query}`, { signal, allowNotFound: true });
+  if (!content) return null;
+  if (content.size > 1_000_000 || content.truncated) throw new Error("The README is too large to preview through GitHub’s contents API.");
+  if (content.encoding !== "base64" || typeof content.content !== "string") throw new Error("GitHub did not provide a previewable README body.");
+  const bytes = Uint8Array.from(atob(content.content.replace(/\s/g, "")), (character) => character.charCodeAt(0));
+  return { ...content, text: new TextDecoder().decode(bytes) };
+}
+
+export async function getGitHubIssueComments(owner, repo, issueNumber, { page = 1, perPage = 50, signal } = {}) {
+  const params = new URLSearchParams({ per_page: String(perPage), page: String(page), sort: "created", direction: "asc" });
+  return githubJson(`${repoApiPath(owner, repo, `/issues/${encodeURIComponent(issueNumber)}/comments`)}?${params}`, { signal });
+}
+
 export async function resolveRepositorySearch(value, { signal } = {}) {
   const input = value.trim();
   if (!input) return { kind: "all", value: "", repositories: [] };

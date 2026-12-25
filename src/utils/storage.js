@@ -1,6 +1,35 @@
 export const SAVED_STORE = "contribuguide.analyses.v1";
 export const EXPLORED_STORE = "contribuguide.explored-issues.v1";
 export const JOURNEY_STORE = "contribuguide.journey.v1";
+export const ISSUE_WORKSPACE_STORE = "contribuguide.issue-workspaces.v1";
+
+export const ISSUE_CHECKLIST = [
+  ["understanding", "Read the issue description."],
+  ["expected", "Understand the expected behavior."],
+  ["sources", "Explore relevant repository files."],
+  ["identify", "Identify the required changes."],
+  ["implement", "Implement the solution locally."],
+  ["review", "Review the proposed changes."],
+  ["tests", "Run relevant tests."],
+  ["errors", "Check for errors."],
+  ["verify", "Verify the expected behavior."],
+  ["commit", "Prepare a descriptive commit message."],
+  ["pull-request", "Write the pull request description."],
+  ["final-review", "Review the final changes."],
+];
+
+export function readIssueWorkspace(id) {
+  try {
+    const all = JSON.parse(localStorage.getItem(ISSUE_WORKSPACE_STORE) || "{}");
+    return all[id] || { checks: {}, notes: "", proposals: {}, activePath: "", currentPath: "" };
+  } catch { return { checks: {}, notes: "", proposals: {}, activePath: "", currentPath: "" }; }
+}
+
+export function writeIssueWorkspace(id, value) {
+  const all = JSON.parse(localStorage.getItem(ISSUE_WORKSPACE_STORE) || "{}");
+  all[id] = value;
+  localStorage.setItem(ISSUE_WORKSPACE_STORE, JSON.stringify(all));
+}
 
 export const emptyJourney = () => ({ stage: 1, selectedIssue: null, analysis: null, plan: [], planChecks: [], prepChecks: [], preparationComplete: false, savedToLibrary: false });
 

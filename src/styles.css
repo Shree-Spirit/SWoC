@@ -266,6 +266,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .explorer-issue-top, .issue-state, .explorer-repo { font-size: 12px; }
 .explorer-issue-card>p { font-size: 14px; line-height: 1.65; }
 .explorer-card-actions a, .explorer-card-actions button { font-size: 14px; }
+.explorer-section .explorer-issue-title-link { color: inherit; text-decoration: none; }
+.explorer-section .explorer-issue-card { cursor: pointer; }
+.explorer-section .explorer-issue-card:focus-visible { outline: 2px solid #76953a; outline-offset: 3px; }
+.explorer-section .explorer-issue-title-link:hover { color: #526f2b; text-decoration: underline; text-decoration-color: #a9c452; text-underline-offset: 3px; }
+.explorer-section .explorer-card-actions { justify-content: flex-start; flex-wrap: wrap; }
+.explorer-section .explorer-open-workspace-link { color: #506c28; }
+.explorer-section .explorer-original-link { color: #7c8981; font-size: 12px; font-weight: 500; }
+.explorer-section .explorer-save { margin-left: auto; }
+@media (max-width: 700px) { .explorer-section .explorer-save { margin-left: 0; } }
 .workspace, .workspace-main, .workspace-content, .explorer-panel, .explorer-search-row, .explorer-search, .explorer-repo-input { min-width: 0; }
 .workspace { width: 100%; max-width: 100vw; overflow-x: clip; }
 .workspace-content { width: 100%; }
