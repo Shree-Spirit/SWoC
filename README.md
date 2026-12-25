@@ -1,8 +1,35 @@
-# ContribuGuide
+<div align="center">
 
-ContribuGuide helps developers discover public GitHub issues, understand the work involved, and prepare a contribution. GitHub provides the issue and repository data; planning notes, proposed edits, and progress remain in the user's browser.
+<h1>ContribuGuide</h1>
 
-The application is built with React and Vite. It uses GitHub's public REST API without a personal access token. Issue analysis is rule based and clearly identified as such; no AI service is configured.
+<h3>Find an issue. Understand the work. Make your contribution count.</h3>
+
+<p>
+  Discover public GitHub issues and turn a promising first step into a practical contribution workflow.
+</p>
+
+<p>
+  <a href="#getting-started"><strong>Get started locally</strong></a>
+  &nbsp; · &nbsp;
+  <a href="#features">Explore features</a>
+  &nbsp; · &nbsp;
+  <a href="https://github.com/Shree-Spirit/SWoC">Browse the repository</a>
+</p>
+
+<p>
+  <img alt="React 18" src="https://img.shields.io/badge/React-18-149eca?logo=react&logoColor=white" />
+  <img alt="Vite 6" src="https://img.shields.io/badge/Vite-6-646cff?logo=vite&logoColor=white" />
+  <img alt="GitHub REST API" src="https://img.shields.io/badge/Data-GitHub%20REST%20API-24292f?logo=github&logoColor=white" />
+  <img alt="Node.js 18 or newer" src="https://img.shields.io/badge/Node.js-18%2B-43853d?logo=nodedotjs&logoColor=white" />
+</p>
+
+<img src="docs/assets/landing-page.png" alt="ContribuGuide landing page showing the four-step path from discovering an issue to contributing" width="100%" />
+
+</div>
+
+ContribuGuide is a focused workspace for moving from **“I found an issue”** to **“I know what to do next.”** It brings issue discovery, repository browsing, plain-language understanding, local planning, and contribution preparation into one place.
+
+GitHub supplies public issue and repository data. Your saved work stays in this browser. Analysis is rule based and labeled clearly; no AI service is configured.
 
 ## Contents
 
