@@ -138,4 +138,158 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   html { scroll-padding-top: 64px; }.public-home { padding: 0 16px; }.public-header { min-height: 60px; }.public-header nav { gap: 12px; }.public-header nav>a:not(.public-nav-cta) { display: none; }.public-nav-cta { padding: 8px 9px; font-size: 8px; }.home-hero { min-height: 0; display: block; padding: 36px 18px 45px; margin-top: 10px; }.home-hero h1 { max-width: 560px; font-size: clamp(43px, 12vw, 65px); }.home-hero-copy>p { font-size: 11px; }.hero-index { font-size: 7px; }.hero-index-rule { display: none; }.discovery-art { margin-top: 33px; padding: 12px; }.art-grid { grid-template-columns: 1fr 1fr; gap: 7px; }.art-track { gap: 6px; }.track-label { font-size: 6px; }.art-node { min-height: 120px; padding: 9px; }.done-node { grid-column: 2; grid-row: 3; }.plan-node { grid-column: 1; grid-row: 3; }.art-node strong { font-size: 9px; }.node-chip-row { gap: 3px; }.demo-chip { padding: 3px 4px; font-size: 6px; }.hero-scroll-cue { right: 18px; bottom: 12px; }.home-discovery { padding: 55px 0; }.section-overline { align-items: flex-start; flex-direction: column; gap: 5px; font-size: 7px; }.section-title-row, .journey-intro { grid-template-columns: 1fr; gap: 14px; margin-top: 18px; }.section-title-row h2, .journey-intro h2 { font-size: 43px; }.section-title-row>p, .journey-intro>p { max-width: 480px; font-size: 10px; }.explorer-compact .explorer-grid { grid-template-columns: 1fr; }.explorer-compact .explorer-issue-card { min-height: 0; }.explorer-filter-head { gap: 8px; }.journey-section, .open-to-everyone { margin-right: -16px; margin-left: -16px; padding-right: 18px; padding-left: 18px; }.journey-section { padding-top: 51px; }.journey-track { grid-template-columns: 1fr; gap: 0; margin: 37px 0 0 8px; }.journey-track:before { top: 9px; bottom: 12px; left: 8px; right: auto; width: 1px; height: auto; }.journey-step { min-height: 115px; padding: 0 0 18px 37px; }.journey-pin { position: absolute; left: 0; top: 0; }.journey-number { top: 1px; right: 0; }.journey-label { margin-top: 0; }.journey-step h3 { margin: 6px 0 5px; }.journey-step p { max-width: 300px; }.journey-endcap { align-items: flex-start; flex-direction: column; margin-top: 15px; }.code-understanding { padding: 55px 0; }.code-section-heading { display: block; margin: 18px 0; }.code-section-heading h2 { font-size: 36px; }.code-section-heading>p { margin-top: 12px; }.code-workbench { grid-template-columns: 32px 1fr; }.workbench-rail { grid-row: 1 / 4; gap: 13px; }.workbench-issue, .workbench-explanation { grid-column: 2; padding: 13px; }.workbench-issue { border-right: 0; border-bottom: 1px solid #273538; }.workbench-issue h3 { font-size: 14px; }.workbench-status { grid-column: 2; flex-wrap: wrap; }.open-to-everyone { padding-top: 22px; }.statement-index { align-items: flex-start; flex-direction: column; gap: 5px; font-size: 7px; }.statement-layout { grid-template-columns: 1fr; gap: 20px; padding: 35px 0 27px; }.statement-layout h2 { font-size: 46px; }.statement-copy { padding-left: 13px; }.statement-lede { font-size: 13px; }.audience-line { grid-template-columns: 1fr; gap: 10px; padding-top: 12px; }.public-footer { grid-template-columns: 1fr; gap: 18px; padding: 24px 18px 14px; margin: 0 -16px; }.footer-nav { justify-content: flex-start; gap: 50px; }.footer-bottom { grid-column: 1; flex-wrap: wrap; line-height: 1.7; }.reveal { transform: translateY(7px); }
   .sidebar-wrap { width: 245px; transform: translateX(-105%); transition: transform .22s; box-shadow: 12px 0 35px #0003; }.sidebar-wrap.mobile-open { transform: translateX(0); }.workspace-main, .sidebar-collapsed .workspace-main { margin-left: 0; }.workspace-sidebar.collapsed .workspace-brand { justify-content: flex-start; padding: 0 9px; }.workspace-sidebar.collapsed .sidebar-caption { margin-left: 12px; font-size: 7px; }.workspace-sidebar.collapsed .sidebar-link, .workspace-sidebar.collapsed .sidebar-home { justify-content: flex-start; padding: 0 11px; }.collapse-toggle { display: none; }.mobile-nav-toggle { display: grid; }.workspace-header { height: 55px; padding: 0 13px; }.workspace-header-title { font-size: 7px; }.workspace-content { padding: 20px 13px 32px; }.page-heading { align-items: flex-start; flex-direction: column; gap: 11px; }.page-heading h1 { font-size: 27px; }.stats-grid { grid-template-columns: 1fr; gap: 6px; }.stat-card { padding: 10px; }.quick-action-grid, .about-info-grid { grid-template-columns: 1fr; }.quick-action-card { min-height: 0; }.quick-action-card p { min-height: 0; }.block-heading { align-items: flex-start; }.block-heading h2 { font-size: 13px; }.explorer-heading h2 { font-size: 25px; }.explorer-results-head { align-items: center; flex-direction: row; }.explorer-grid, .explorer-compact .explorer-grid { grid-template-columns: 1fr; }.explorer-skeletons { grid-template-columns: 1fr; }.explorer-skeleton:not(:first-child) { display: none; }.explorer-empty { align-items: flex-start; flex-wrap: wrap; }.explorer-empty>div { min-width: calc(100% - 45px); }.explorer-empty>button { margin-left: 43px; }.result-grid { grid-template-columns: 1fr; gap: 13px; }.check-grid { grid-template-columns: 1fr; }.result-top { flex-direction: column; }.result-top h2 { font-size: 16px; }.saved-page-card { padding: 10px; }.saved-page-content { flex-basis: calc(100% - 43px); }.saved-page-actions { flex-wrap: wrap; margin-left: 40px; }.saved-empty { align-items: flex-start; flex-wrap: wrap; }.saved-empty>div:nth-child(2) { min-width: calc(100% - 45px); }.saved-empty>div:last-child { margin-left: 42px; }.technology-card { grid-template-columns: 1fr; }.technology-card>p { grid-column: auto; }.technology-list { justify-content: flex-start; }.settings-action-row { align-items: flex-start; flex-direction: column; }.form-bottom { align-items: flex-start; flex-direction: column; }.analyze-btn { align-self: flex-end; }.mobile-overlay { display: none; position: fixed; z-index: 19; inset: 0; background: #08111588; }.mobile-overlay.visible { display: block; }
 }
+
+/* Workspace pages share the same readable scale as the public site. */
+.workspace-header { min-height: 66px; }
+.workspace-brand { font-size: 17px; }
+.sidebar-caption { font-size: 11px; }
+.sidebar-link, .sidebar-home { min-height: 46px; font-size: 15px; }
+.workspace-header-title { font-size: 12px; }
+.header-explore-link { font-size: 14px; }
+.page-heading h1, .not-found h1 { font-size: clamp(36px, 3.5vw, 48px); }
+.page-eyebrow { font-size: 12px; }
+.page-heading p, .not-found p { max-width: 720px; font-size: 16px; }
+.primary-btn { min-height: 46px; padding: 0 16px; font-size: 15px; }
+.secondary-btn { min-height: 40px; padding: 0 12px; font-size: 14px; }
+.stat-card { padding: 18px; }
+.stat-card small { font-size: 14px; }
+.stat-card em { font-size: 12px; }
+.block-heading h2 { font-size: 25px; }
+.quick-action-card { min-height: 180px; padding: 18px; }
+.quick-action-card h3 { font-size: 18px; }
+.quick-action-card p { min-height: 0; font-size: 15px; line-height: 1.6; }
+.quick-link, .subtle-link { font-size: 14px; }
+.recent-copy strong { font-size: 15px; }
+.recent-copy small { font-size: 12px; }
+.dashboard-empty strong, .saved-empty h2 { font-size: 16px; }
+.dashboard-empty p, .saved-empty p { font-size: 14px; line-height: 1.6; }
+.dashboard-empty>a { font-size: 14px; }
+.saved-page-card { padding: 17px; }
+.saved-page-meta { font-size: 12px; }
+.saved-page-content h2 { font-size: 18px; }
+.saved-page-content>p { font-size: 14px; line-height: 1.55; }
+.about-hero-card, .technology-card, .settings-card { padding: 22px; }
+.about-hero-card h2, .technology-card h2 { font-size: 22px; }
+.about-hero-card p, .technology-card>p { font-size: 16px; }
+.about-info-grid article { padding: 18px; }
+.about-info-grid h2 { font-size: 18px; }
+.about-info-grid p { font-size: 15px; line-height: 1.65; }
+.technology-list span { font: 13px 'DM Sans', sans-serif; }
+.settings-card-heading h2 { font-size: 18px; }
+.settings-card-heading p, .settings-action-row p { font-size: 14px; line-height: 1.55; }
+.settings-action-row strong { font-size: 16px; }
+.danger-btn { min-height: 40px; padding: 0 12px; font-size: 14px; }
+.settings-message { font-size: 14px; }
+.result-top h2 { font-size: 24px; }
+.section-heading h3 { font-size: 18px; }
+.result-section>p, .plain-summary, .plan-list li, .check-grid label, .transparent-note, .original-details p { font-size: 15px !important; line-height: 1.65; }
+.skill, .step-num { font-size: 12px; }
+.original-details summary { font-size: 14px; }
+
+@media (max-width: 700px) {
+  .workspace-header { min-height: 58px; }
+  .workspace-header-title { font-size: 11px; }
+  .page-heading h1, .not-found h1 { font-size: clamp(34px, 9vw, 42px); }
+  .page-heading p, .not-found p { font-size: 15px; }
+  .block-heading h2 { font-size: 22px; }
+  .quick-action-card h3 { font-size: 18px; }
+  .stat-card { padding: 14px; }
+  .result-top h2 { font-size: 21px; }
+  .about-hero-card h2, .technology-card h2 { font-size: 20px; }
+}
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }.reveal { opacity: 1; transform: none; } }
+
+/* Type and spacing refinement: public landing page and shared issue explorer */
+.public-header { min-height: 78px; }
+.nav-kicker, .hero-index, .section-overline, .art-topline, .art-bottomline, .statement-index, .footer-nav>div>span, .footer-bottom { font-size: 12px; }
+.public-header nav { gap: 27px; }
+.public-header nav>a:not(.public-nav-cta), .public-nav-cta { font-size: 15px; }
+.public-nav-cta { min-height: 42px; padding: 0 15px; }
+.home-hero h1 { font-size: clamp(44px, 4.2vw, 64px); }
+.home-hero-copy>p, .section-title-row>p, .journey-intro>p, .code-section-heading>p { font-size: 17px; line-height: 1.7; }
+.action-primary, .action-secondary { min-height: 50px; padding-right: 18px; padding-left: 18px; font-size: 15px; }
+.hero-footnote { font-size: 13px; }
+.art-node { min-height: 150px; padding: 15px; }
+.node-number, .node-live, .track-label, .art-node .demo-chip { font-size: 11px; }
+.art-node strong { font-size: 15px; }
+.plan-checks span { font-size: 12px; }
+.section-title-row h2, .journey-intro h2, .code-section-heading h2 { font-size: clamp(36px, 3.1vw, 48px); }
+.journey-step h3 { font-size: 21px; }
+.journey-step p { max-width: 230px; font-size: 15px; line-height: 1.65; }
+.journey-label, .journey-number { font-size: 12px; }
+.journey-endcap { font-size: 12px; }
+.journey-endcap a, .home-explore-link, .statement-copy>a { font-size: 15px; }
+.workbench-issue h3 { font-size: 21px; }
+.workbench-issue>p, .workbench-explanation li, .file-hint small { font-size: 14px; line-height: 1.65; }
+.workbench-pane-head, .issue-example-label, .workbench-subhead, .file-hint b, .workbench-status { font-size: 12px; }
+.explanation-quote { font-size: 18px; }
+.statement-layout h2 { font-size: clamp(40px, 4.1vw, 58px); }
+.statement-lede { font-size: 18px; }
+.statement-copy>p:not(.statement-lede), .audience-line { font-size: 15px; line-height: 1.7; }
+.audience-line b { font-size: 13px; }
+.footer-main p { font-size: 15px; }
+.footer-repo, .footer-nav a { font-size: 14px; }
+.explorer-heading h2 { font-size: 34px; }
+.explorer-heading p { font-size: 15px; line-height: 1.6; }
+.explorer-search, .explorer-repo-input { min-height: 48px; padding-right: 13px; padding-left: 13px; }
+.explorer-search input, .explorer-repo-input input { font-size: 16px; }
+.explorer-filter-head>span, .clear-filters, .filter-chip, .explorer-label-hint, .active-filters, .active-filters button, .explorer-results-head strong, .explorer-results-head label, .explorer-results-head select { font-size: 13px; }
+.filter-chip { padding: 8px 11px; }
+.explorer-panel { padding: 18px; }
+.explorer-grid { gap: 13px; }
+.explorer-issue-card { padding: 17px; }
+.explorer-issue-card h3 { font-size: 17px; line-height: 1.45; }
+.explorer-issue-top, .issue-state, .explorer-repo { font-size: 12px; }
+.explorer-issue-card>p { font-size: 14px; line-height: 1.65; }
+.explorer-card-actions a, .explorer-card-actions button { font-size: 14px; }
+.workspace, .workspace-main, .workspace-content, .explorer-panel, .explorer-search-row, .explorer-search, .explorer-repo-input { min-width: 0; }
+.workspace { width: 100%; max-width: 100vw; overflow-x: clip; }
+.workspace-content { width: 100%; }
+.explorer-search-row { grid-template-columns: minmax(0, 1fr) minmax(180px, 220px); }
+.explorer-search input, .explorer-repo-input input { min-width: 0; }
+.explorer-results-head label, .explorer-results-head select { min-width: 0; }
+
+@media (max-width: 1050px) {
+  .home-hero { grid-template-columns: 1fr; gap: 30px; }
+  .discovery-art { width: 100%; max-width: 780px; }
+  .section-title-row, .journey-intro { grid-template-columns: 1fr .7fr; }
+  .explorer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .public-header { min-height: 64px; gap: 10px; }
+  .nav-kicker { display: none; }
+  .public-header nav { gap: 8px; }
+  .public-nav-cta { min-height: 40px; padding: 0 10px; font-size: 13px; }
+  .home-hero { padding: 36px 18px 48px; }
+  .home-hero h1 { font-size: clamp(42px, 11vw, 54px); }
+  .home-hero-copy>p, .section-title-row>p, .journey-intro>p, .code-section-heading>p { font-size: 16px; }
+  .hero-index { font-size: 11px; }
+  .art-node { min-height: 142px; }
+  .art-node strong { font-size: 14px; }
+  .track-label { font-size: 10px; }
+  .node-number, .node-live, .art-node .demo-chip { font-size: 10px; }
+  .section-overline, .statement-index { font-size: 11px; }
+  .section-title-row, .journey-intro { grid-template-columns: 1fr; gap: 14px; }
+  .section-title-row h2, .journey-intro h2, .code-section-heading h2 { font-size: clamp(36px, 10vw, 44px); }
+  .journey-track { margin-top: 40px; }
+  .journey-step { min-height: 125px; }
+  .journey-step h3 { font-size: 20px; }
+  .journey-step p { max-width: 100%; font-size: 15px; }
+  .journey-label, .journey-number { font-size: 11px; }
+  .journey-endcap { font-size: 11px; }
+  .workbench-pane-head, .issue-example-label, .workbench-subhead, .file-hint b, .workbench-status { font-size: 11px; }
+  .workbench-issue h3 { font-size: 18px; }
+  .workbench-issue>p, .workbench-explanation li, .file-hint small { font-size: 14px; }
+  .explanation-quote { font-size: 17px; }
+  .statement-layout h2 { font-size: clamp(40px, 11vw, 48px); }
+  .statement-lede { font-size: 17px; }
+  .statement-copy>p:not(.statement-lede), .audience-line { font-size: 15px; }
+  .footer-nav>div>span, .footer-bottom { font-size: 11px; }
+  .footer-nav a, .footer-repo { font-size: 14px; }
+  .explorer-heading h2 { font-size: 30px; }
+  .explorer-search-row { grid-template-columns: minmax(0, 1fr); }
+  .explorer-results-head { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .explorer-results-head label { justify-content: space-between; width: 100%; }
+  .explorer-results-head select { width: 145px; max-width: 55%; }
+  .explorer-grid, .explorer-compact .explorer-grid { grid-template-columns: 1fr; }
+}
