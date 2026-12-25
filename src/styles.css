@@ -139,6 +139,30 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .sidebar-wrap { width: 245px; transform: translateX(-105%); transition: transform .22s; box-shadow: 12px 0 35px #0003; }.sidebar-wrap.mobile-open { transform: translateX(0); }.workspace-main, .sidebar-collapsed .workspace-main { margin-left: 0; }.workspace-sidebar.collapsed .workspace-brand { justify-content: flex-start; padding: 0 9px; }.workspace-sidebar.collapsed .sidebar-caption { margin-left: 12px; font-size: 7px; }.workspace-sidebar.collapsed .sidebar-link, .workspace-sidebar.collapsed .sidebar-home { justify-content: flex-start; padding: 0 11px; }.collapse-toggle { display: none; }.mobile-nav-toggle { display: grid; }.workspace-header { height: 55px; padding: 0 13px; }.workspace-header-title { font-size: 7px; }.workspace-content { padding: 20px 13px 32px; }.page-heading { align-items: flex-start; flex-direction: column; gap: 11px; }.page-heading h1 { font-size: 27px; }.stats-grid { grid-template-columns: 1fr; gap: 6px; }.stat-card { padding: 10px; }.quick-action-grid, .about-info-grid { grid-template-columns: 1fr; }.quick-action-card { min-height: 0; }.quick-action-card p { min-height: 0; }.block-heading { align-items: flex-start; }.block-heading h2 { font-size: 13px; }.explorer-heading h2 { font-size: 25px; }.explorer-results-head { align-items: center; flex-direction: row; }.explorer-grid, .explorer-compact .explorer-grid { grid-template-columns: 1fr; }.explorer-skeletons { grid-template-columns: 1fr; }.explorer-skeleton:not(:first-child) { display: none; }.explorer-empty { align-items: flex-start; flex-wrap: wrap; }.explorer-empty>div { min-width: calc(100% - 45px); }.explorer-empty>button { margin-left: 43px; }.result-grid { grid-template-columns: 1fr; gap: 13px; }.check-grid { grid-template-columns: 1fr; }.result-top { flex-direction: column; }.result-top h2 { font-size: 16px; }.saved-page-card { padding: 10px; }.saved-page-content { flex-basis: calc(100% - 43px); }.saved-page-actions { flex-wrap: wrap; margin-left: 40px; }.saved-empty { align-items: flex-start; flex-wrap: wrap; }.saved-empty>div:nth-child(2) { min-width: calc(100% - 45px); }.saved-empty>div:last-child { margin-left: 42px; }.technology-card { grid-template-columns: 1fr; }.technology-card>p { grid-column: auto; }.technology-list { justify-content: flex-start; }.settings-action-row { align-items: flex-start; flex-direction: column; }.form-bottom { align-items: flex-start; flex-direction: column; }.analyze-btn { align-self: flex-end; }.mobile-overlay { display: none; position: fixed; z-index: 19; inset: 0; background: #08111588; }.mobile-overlay.visible { display: block; }
 }
 
+/* Repository lookup results belong to the Issue Explorer only. */
+.explorer-repo-help { margin: 8px 0 0; color: #78857d; font-size: 14px; line-height: 1.5; }
+.explorer-repository-status, .explorer-repository-error, .explorer-repository-empty { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 11px 13px; color: #627168; background: #fffefa; border-left: 2px solid #9bb84a; font-size: 14px; line-height: 1.5; }
+.explorer-repository-error { color: #914a42; background: #fff5f0; border-left-color: #cf8977; }
+.explorer-repository-results { margin-top: 14px; }
+.explorer-repository-results-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; color: #52634f; }
+.explorer-repository-results-heading strong { font: 600 16px/1.4 Manrope, sans-serif; }
+.explorer-repository-results-heading>span { color: #78857d; font-size: 13px; }
+.explorer-repository-list { display: grid; gap: 8px; max-height: 380px; overflow: auto; }
+.explorer-repository-card { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-width: 0; padding: 13px 14px; background: #fffefa; border: 1px solid #dce0d7; }
+.explorer-repository-card.selected { border-color: #9ab743; background: #fbfdf5; }
+.explorer-repository-card-main { min-width: 0; }
+.explorer-repository-card-main>a { color: #32483a; text-decoration: none; font: 700 15px/1.4 Manrope, sans-serif; overflow-wrap: anywhere; }
+.explorer-repository-card-main>a:hover { text-decoration: underline; text-decoration-color: #9ab743; }
+.explorer-repository-card-main>p { margin: 4px 0 7px; color: #748078; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.explorer-repository-meta { display: flex; flex-wrap: wrap; gap: 5px 12px; color: #7c8981; font-size: 13px; }
+.explorer-repository-select, .explorer-repository-clear { flex: 0 0 auto; min-height: 40px; padding: 0 12px; color: #26351e; background: var(--lime); border: 1px solid var(--lime); font-size: 14px; font-weight: 700; }
+.explorer-repository-clear { margin-top: 9px; color: #546b2b; background: transparent; border-color: #cbd8ae; }
+@media (max-width: 700px) {
+  .explorer-repo-help { font-size: 14px; }
+  .explorer-repository-card { align-items: stretch; flex-direction: column; gap: 10px; }
+  .explorer-repository-select, .explorer-repository-clear { width: 100%; }
+}
+
 /* Workspace pages share the same readable scale as the public site. */
 .workspace-header { min-height: 66px; }
 .workspace-brand { font-size: 17px; }
