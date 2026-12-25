@@ -19,7 +19,7 @@ export default function Home() {
           <h1>Your next open-source contribution <em>starts here.</em></h1>
           <p>Discover real GitHub issues, understand unfamiliar codebases, and turn your curiosity into meaningful contributions.</p>
           <div className="home-hero-actions"><Link className="action-primary" to="/explore">Explore open issues <ArrowRight size={16} /></Link><Link className="action-secondary" to="/analyzer"><span className="secondary-icon"><Sparkles size={15} /></span> Analyze an issue</Link></div>
-          <div className="hero-footnote"><ShieldCheck size={14} /><span>No account. No guesswork. Your saved work stays on this device.</span></div>
+          <div className="hero-footnote"><ShieldCheck size={14} /><span>The landing page is open to everyone. Email verification unlocks your workspace.</span></div>
         </div>
         <div className="discovery-art" aria-label="A visual map of the contribution journey">
           <div className="art-topline"><span>CONTRIBUTION ROUTE</span><span>MAP / 001</span></div>
@@ -58,7 +58,7 @@ export default function Home() {
         <div className="audience-line"><span><b>01</b> Beginners finding a first win</span><span><b>02</b> Developers exploring new code</span><span><b>03</b> Maintainers welcoming help</span></div>
       </section>
 
-      <footer className="public-footer"><div className="footer-main"><Link className="brand footer-brand" to="/"><span className="brand-glyph"><Braces size={17} /></span><span>contribu<span className="brand-accent">guide</span></span></Link><p>Find your issue. Understand the code.<br />Make your contribution count.</p><a className="footer-repo" href="https://github.com/Shree-Spirit/SWoC" target="_blank" rel="noreferrer"><Github size={15} /> View the project <ArrowRight size={13} /></a></div><div className="footer-nav"><div><span>EXPLORE</span><Link to="/explore">Open issues</Link><Link to="/analyzer">Issue analyzer</Link><Link to="/saved">Saved issues</Link></div><div><span>CONTRIBUTUGUIDE</span><Link to="/about">About</Link><Link to="/dashboard">Workspace</Link><Link to="/settings">Settings</Link></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} ContribuGuide</span><span>Built for the people who build in the open.</span><span>NO ACCOUNT REQUIRED <span className="footer-spark">✳</span></span></div></footer>
+      <footer className="public-footer"><div className="footer-main"><Link className="brand footer-brand" to="/"><span className="brand-glyph"><Braces size={17} /></span><span>contribu<span className="brand-accent">guide</span></span></Link><p>Find your issue. Understand the code.<br />Make your contribution count.</p><a className="footer-repo" href="https://github.com/Shree-Spirit/SWoC" target="_blank" rel="noreferrer"><Github size={15} /> View the project <ArrowRight size={13} /></a></div><div className="footer-nav"><div><span>EXPLORE</span><Link to="/explore">Open issues</Link><Link to="/analyzer">Issue analyzer</Link><Link to="/saved">Saved issues</Link></div><div><span>CONTRIBUTUGUIDE</span><Link to="/about">About</Link><Link to="/dashboard">Workspace</Link><Link to="/settings">Settings</Link></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} ContribuGuide</span><span>Built for the people who build in the open.</span><span>EMAIL SIGN-IN FOR WORKSPACE <span className="footer-spark">✳</span></span></div></footer>
     </main>
   </div>;
 }

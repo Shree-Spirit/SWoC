@@ -1,7 +1,10 @@
 import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
 import { AppProvider } from "./AppContext.jsx";
+import { AuthProvider } from "./auth/AuthContext.jsx";
+import RequireAuth from "./auth/RequireAuth.jsx";
 import MainLayout from "./layouts/MainLayout.jsx";
 import Home from "./pages/Home.jsx";
+import Login from "./pages/Login.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import ExploreIssues from "./pages/ExploreIssues.jsx";
 import IssueAnalyzer from "./pages/IssueAnalyzer.jsx";
@@ -15,5 +18,5 @@ function NotFound() {
 }
 
 export default function App() {
-  return <AppProvider><BrowserRouter><Routes><Route path="/" element={<Home />} /><Route element={<MainLayout />}><Route path="/dashboard" element={<Dashboard />} /><Route path="/explore" element={<ExploreIssues />} /><Route path="/issue/:owner/:repo/:issueNumber" element={<IssueWorkspace />} /><Route path="/analyzer" element={<IssueAnalyzer />} /><Route path="/saved" element={<SavedIssues />} /><Route path="/about" element={<About />} /><Route path="/settings" element={<Settings />} /></Route><Route path="*" element={<NotFound />} /></Routes></BrowserRouter></AppProvider>;
+  return <AppProvider><AuthProvider><BrowserRouter><Routes><Route path="/" element={<Home />} /><Route path="/login" element={<Login />} /><Route path="/about" element={<div className="public-about-page"><Link className="auth-back-link" to="/"><span>←</span> Back to ContribuGuide</Link><About /></div>} /><Route element={<RequireAuth><MainLayout /></RequireAuth>}><Route path="/dashboard" element={<Dashboard />} /><Route path="/explore" element={<ExploreIssues />} /><Route path="/issue/:owner/:repo/:issueNumber" element={<IssueWorkspace />} /><Route path="/analyzer" element={<IssueAnalyzer />} /><Route path="/saved" element={<SavedIssues />} /><Route path="/settings" element={<Settings />} /></Route><Route path="*" element={<NotFound />} /></Routes></BrowserRouter></AuthProvider></AppProvider>;
 }
